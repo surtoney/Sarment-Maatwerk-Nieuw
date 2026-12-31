@@ -24,6 +24,42 @@
 
 
 
+    var alts = [
+      "Zwarte houten berging met Douglas kozijn, raam en deur",
+      "Open houten overkapping met vlondervloer naast een zwarte berging",
+      "Douglas overkapping met vlonder, zwarte berging, raam en deur",
+      "Houten poolhouse met schuifpui aan een zwembad",
+      "Poolhouse met glazen schuifwand en terras rond het zwembad",
+      "Houten gevel met verticale latten, deur en overkapping",
+      "Detail van Douglas balklaag, staander en zinken hemelwaterafvoer",
+      "Houten aanbouw met zwarte stalen puien tijdens de bouw",
+      "Tuinkamer met Douglas frame, zwarte gevel en stalen puien",
+      "Vrijstaande houten berging met verticale delen naast een woning",
+      "Houten tuinkamer met twee hoge ramen en wandlampen",
+      "Houten tuinkamer met hoge ramen, wandlampen en regenpijp",
+      "Witte tuinkamer met glazen schuifwand aan de woning",
+      "Tuinkamer met witte omlijsting, zwarte zijwand en glazen schuifpui",
+      "Interieur van een tuinkamer met houten vloer en glazen schuifwanden",
+      "Veranda met glazen schuifpui en rieten stoelen op het terras",
+      "Houten veranda met glazen deuren tegen een bakstenen woning",
+      "Veranda met Douglas staanders en glazen schuifpuien aan de woning",
+      "Carport met houten dakrand, donker plafond en inbouwspots",
+      "Binnenzijde van een houten overkapping met opgeklampte deur en spots",
+      "Houten bijgebouw met verticale gevel en wandverlichting",
+      "Tuinkamer met houten gevelbekleding en glazen schuifwanden",
+      "Tuinkamer aan het zwembad met houten gevel en terras",
+      "Tuinkamer met houten lattengevel en glazen schuifwand in de tuin"
+    ];
+
+    var sizes = [
+      [1067, 1600], [1067, 1600], [1600, 1067], [1600, 1067],
+      [1067, 1600], [1067, 1600], [1067, 1600], [1335, 1600],
+      [1600, 1067], [1600, 1067], [1600, 1067], [1600, 1146],
+      [1600, 1067], [1067, 1600], [1067, 1600], [1067, 1600],
+      [1067, 1600], [1600, 1067], [1600, 1067], [1067, 1600],
+      [1067, 1600], [1600, 1064], [1065, 1600], [1600, 1064]
+    ];
+
     var frag = document.createDocumentFragment();
 
     for (var i = 1; i <= count; i++) {
@@ -38,15 +74,16 @@
 
       img.src = "projecten/p" + n + ".jpg";
 
-      img.alt = "";
+      img.alt = alts[i - 1] || "Projectfoto van Sarment Maatwerk";
 
       img.loading = "lazy";
 
       img.decoding = "async";
 
-      img.width = 1200;
-
-      img.height = 900;
+      if (sizes[i - 1]) {
+        img.width = sizes[i - 1][0];
+        img.height = sizes[i - 1][1];
+      }
 
       fig.appendChild(img);
 
@@ -266,6 +303,8 @@
 
       setMenuOpen(open);
 
+      toggle.setAttribute("aria-label", open ? "Menu sluiten" : "Menu openen");
+
     });
 
 
@@ -277,6 +316,8 @@
         nav.classList.remove("is-open");
 
         setMenuOpen(false);
+
+        toggle.setAttribute("aria-label", "Menu openen");
 
       });
 
@@ -291,6 +332,8 @@
         nav.classList.remove("is-open");
 
         setMenuOpen(false);
+
+        toggle.setAttribute("aria-label", "Menu openen");
 
       }
 
@@ -345,6 +388,12 @@
       observer.observe(el);
 
     });
+
+    window.setTimeout(function () {
+      reveals.forEach(function (el) {
+        el.classList.add("is-visible");
+      });
+    }, 4000);
 
   }
 
