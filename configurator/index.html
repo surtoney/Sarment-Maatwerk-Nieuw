@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141f19">
+  <meta name="description"
+    content="Ontwerp uw carport, veranda, tuinkamer, pergola of vlonder in 3D. Pas maten en opties aan en vraag daarna een offerte aan bij Sarment Maatwerk.">
+  <title>3D-configurator | Sarment Maatwerk</title>
+  <link rel="canonical" href="https://sarment-maatwerk-nieuw.vercel.app/configurator/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="3D-configurator | Sarment Maatwerk">
+  <meta property="og:description"
+    content="Bekijk hoe uw houten buitenverblijf eruit kan zien. Kies type, maten en afwerking, en vraag een offerte aan.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sarment-maatwerk-nieuw.vercel.app/configurator/">
+  <meta property="og:image" content="https://sarment-maatwerk-nieuw.vercel.app/hero-sarment.jpg">
+  <meta property="og:locale" content="nl_NL">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="configurator.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#studio">Ga naar het 3D-model</a>
+
+  <header class="studio-header">
+    <a class="studio-logo" href="../index.html">Sarment<span>Maatwerk</span></a>
+    <p class="studio-kicker">3D-configurator</p>
+    <div class="studio-header-actions">
+      <a class="studio-back" href="../index.html#diensten">Terug naar de site</a>
+      <a class="studio-cta" id="header-quote" href="mailto:info@sarmentmaatwerk.nl">Offerte aanvragen</a>
+    </div>
+  </header>
+
+  <main class="studio" id="studio">
+    <section class="viewport" aria-label="3D-weergave van het buitenverblijf">
+      <canvas id="scene" tabindex="0" aria-label="Draaibaar 3D-model. Sleep om te draaien, scroll om te zoomen."></canvas>
+      <div class="viewport-fallback" id="webgl-fallback" hidden>
+        <p>Uw browser kan het 3D-model niet tonen. Neem contact op, dan denken we graag met u mee.</p>
+        <a href="mailto:info@sarmentmaatwerk.nl">Mail naar info@sarmentmaatwerk.nl</a>
+      </div>
+      <div class="view-presets" role="group" aria-label="Camerastandpunten">
+        <button type="button" data-view="perspective" class="is-active">Perspectief</button>
+        <button type="button" data-view="front">Vooraanzicht</button>
+        <button type="button" data-view="side">Zijaanzicht</button>
+        <button type="button" data-view="top">Bovenaf</button>
+      </div>
+      <p class="viewport-hint">Sleep om te draaien · scroll of knijp om te zoomen · rechtermuisknop of twee vingers om te verschuiven</p>
+    </section>
+
+    <aside class="panel" id="panel">
+      <button type="button" class="panel-toggle" id="panel-toggle" aria-expanded="true" aria-controls="panel-body">
+        Opties aanpassen
+      </button>
+      <div class="panel-body" id="panel-body">
+        <div class="panel-tabs" role="tablist" aria-label="Configuratorstappen">
+          <button type="button" role="tab" class="is-active" data-tab="product" aria-selected="true">Product</button>
+          <button type="button" role="tab" data-tab="maten" aria-selected="false">Afmetingen</button>
+          <button type="button" role="tab" data-tab="wanden" aria-selected="false">Wanden</button>
+          <button type="button" role="tab" data-tab="dak" aria-selected="false">Dak</button>
+          <button type="button" role="tab" data-tab="opties" aria-selected="false">Opties</button>
+          <button type="button" role="tab" data-tab="overzicht" aria-selected="false">Overzicht</button>
+        </div>
+
+        <section class="tab-panel is-active" data-panel="product" role="tabpanel">
+          <h1>Stel uw buitenverblijf samen</h1>
+          <p class="panel-lead">Kies een type dat wij bouwen. Het model volgt de houten constructies uit onze eigen projecten: Douglas-staanders, betonpoeren en een strakke dakrand.</p>
+          <div class="choice-grid" id="product-choices" role="radiogroup" aria-label="Producttype"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="maten" role="tabpanel" hidden>
+          <h2>Afmetingen</h2>
+          <p class="panel-lead">De maten zijn een eerste indruk. Bij het bezoek meten we de situatie bij u thuis nauwkeurig op.</p>
+          <label class="slider">
+            <span>Breedte <strong id="width-val">4,50 m</strong></span>
+            <input id="width" type="range" min="3" max="8" step="0.1" value="4.5">
+          </label>
+          <label class="slider">
+            <span>Diepte <strong id="depth-val">3,20 m</strong></span>
+            <input id="depth" type="range" min="2.5" max="5" step="0.1" value="3.2">
+          </label>
+          <label class="slider" id="height-field">
+            <span>Hoogte <strong id="height-val">2,60 m</strong></span>
+            <input id="height" type="range" min="2.3" max="3.2" step="0.05" value="2.6">
+          </label>
+        </section>
+
+        <section class="tab-panel" data-panel="wanden" role="tabpanel" hidden>
+          <h2>Wanden</h2>
+          <p class="panel-lead" id="walls-lead">Kies welke zijden dicht of open blijven.</p>
+          <div class="stack" id="wall-choices"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="dak" role="tabpanel" hidden>
+          <h2>Dak</h2>
+          <p class="panel-lead" id="roof-lead">Kies de dakopbouw die bij dit type past.</p>
+          <div class="stack" id="roof-choices"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="opties" role="tabpanel" hidden>
+          <h2>Afwerking en extra’s</h2>
+          <fieldset class="stack">
+            <legend>Houtafwerking</legend>
+            <label class="choice"><input type="radio" name="finish" value="douglas" checked> Blank Douglas</label>
+            <label class="choice"><input type="radio" name="finish" value="zwart"> Zwart Zweeds rabat</label>
+          </fieldset>
+          <div class="stack" id="extra-choices"></div>
+        </section>
+
+        <section class="tab-panel" data-panel="overzicht" role="tabpanel" hidden>
+          <h2>Uw samenstelling</h2>
+          <p class="panel-lead">Dit overzicht gaat mee in de offerteaanvraag. De prijs volgt na een bezoek en opmeting — elk project is maatwerk.</p>
+          <dl class="spec" id="spec-list"></dl>
+          <a class="studio-cta studio-cta--block" id="quote-btn" href="mailto:info@sarmentmaatwerk.nl">Offerte aanvragen</a>
+          <p class="panel-note">Uw e-mailprogramma opent met de gekozen maten en opties, gericht aan info@sarmentmaatwerk.nl.</p>
+        </section>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="configurator.js"></script>
+</body>
+
+</html>
