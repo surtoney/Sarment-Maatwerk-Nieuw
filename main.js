@@ -36,7 +36,7 @@
 
       var img = document.createElement("img");
 
-      img.src = "images/projecten/p" + n + ".jpg";
+      img.src = "projecten/p" + n + ".jpg";
 
       img.alt = "";
 
