@@ -6,26 +6,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e8e4db">
   <meta name="description"
-    content="Sarment Maatwerk — houten buitenverblijven op maat: carports, veranda's, tuinkamers. Nieuw-Buinen, regio Drenthe. Van idee tot plaatsing.">
+    content="Sarment Maatwerk — houten buitenverblijven op maat: carports, veranda’s, tuinkamers, pergola’s en vlonders. Nieuw-Buinen, regio Drenthe. Van idee tot plaatsing.">
   <title>Sarment Maatwerk | Houtbouw buiten op maat</title>
-  <link rel="preload" href="images/hero-sarment.jpg" as="image" fetchpriority="high">
+  <link rel="canonical" href="https://sarment-maatwerk-nieuw.vercel.app/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <noscript>
+    <style>
+      .reveal { opacity: 1; transform: none; }
+    </style>
+  </noscript>
+  <meta property="og:title" content="Sarment Maatwerk | Houtbouw buiten op maat">
+  <meta property="og:description"
+    content="Houten buitenverblijven op maat: carports, veranda’s, tuinkamers, pergola’s en vlonders. Nieuw-Buinen, regio Drenthe.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sarment-maatwerk-nieuw.vercel.app/">
+  <meta property="og:image" content="https://sarment-maatwerk-nieuw.vercel.app/hero-sarment.jpg">
+  <meta property="og:image:alt" content="Houten tuinkamer van Sarment Maatwerk met glazen pui in een groene tuin">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:site_name" content="Sarment Maatwerk">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Sarment Maatwerk | Houtbouw buiten op maat">
+  <meta name="twitter:description"
+    content="Houten buitenverblijven op maat: carports, veranda’s, tuinkamers, pergola’s en vlonders.">
+  <meta name="twitter:image" content="https://sarment-maatwerk-nieuw.vercel.app/hero-sarment.jpg">
+  <link rel="preload" href="hero-sarment.jpg" as="image" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HomeAndConstructionBusiness",
+      "name": "Sarment Maatwerk",
+      "url": "https://sarment-maatwerk-nieuw.vercel.app/",
+      "image": "https://sarment-maatwerk-nieuw.vercel.app/hero-sarment.jpg",
+      "telephone": "+31619493011",
+      "email": "info@sarmentmaatwerk.nl",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Pimpernel 35",
+        "postalCode": "9521",
+        "addressLocality": "Nieuw-Buinen",
+        "addressCountry": "NL"
+      },
+      "areaServed": "Drenthe",
+      "founder": [
+        { "@type": "Person", "name": "Ruud Blom" },
+        { "@type": "Person", "name": "Lydia Blom" }
+      ]
+    }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#inhoud">Ga naar de inhoud</a>
   <div class="grain" aria-hidden="true"></div>
   <div class="scroll-progress" aria-hidden="true"><span class="scroll-progress__bar"></span></div>
 
   <header class="site-header" id="site-header">
     <a class="logo" href="#top">Sarment<span>Maatwerk</span></a>
-    <nav id="site-nav" class="site-nav">
+    <nav id="site-nav" class="site-nav" aria-label="Hoofdnavigatie">
       <a href="#begin">Overzicht</a>
       <a href="#diensten">Wat we bouwen</a>
+      <a href="configurator/">3D-ontwerp</a>
       <a href="#werkwijze">Samenwerken</a>
       <a href="#projecten">Projecten</a>
       <a href="#waarom">Waarom wij</a>
@@ -33,18 +79,19 @@
       <a href="#reviews">Ervaringen</a>
       <a href="#contact" class="nav-cta">Contact</a>
     </nav>
-    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu openen">
       <span class="sr-only">Menu</span>
       <span class="nav-toggle-bar"></span>
     </button>
   </header>
 
-  <main id="top">
+  <main id="inhoud">
+    <span id="top" class="top-anchor" aria-hidden="true"></span>
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
         <div class="hero-bg-parallax" data-hero-parallax>
           <div class="hero-bg-kenburns">
-            <img class="hero-bg-img" src="images/hero-sarment.jpg" alt="" width="2048" height="1362"
+            <img class="hero-bg-img" src="hero-sarment.jpg" alt="" width="2048" height="1362"
               fetchpriority="high" decoding="async">
           </div>
         </div>
@@ -70,6 +117,7 @@
         </p>
         <div class="hero-actions reveal reveal-delay-3">
           <a href="#contact" class="btn btn-primary">Plan een vrijblijvend gesprek</a>
+          <a href="configurator/" class="btn btn-ghost">Ontwerp in 3D</a>
           <a href="#begin" class="btn btn-ghost">Lees hoe het werkt</a>
         </div>
       </div>
@@ -116,55 +164,59 @@
 
     <section id="diensten" class="section diensten">
       <div class="section-head">
-        <h2 class="section-title reveal">Wat we voor je bouwen</h2>
+        <h2 class="section-title reveal">Wat we voor u bouwen</h2>
         <p class="section-sub reveal">Kies wat bij uw woning past — wij verzorgen ontwerp, materiaal en plaatsing.
           Onderstaande foto’s komen uit onze eigen projecten.</p>
       </div>
       <div class="card-grid reveal-stagger">
         <article class="card reveal">
           <div class="card-media">
-            <img src="images/dienst-carport.png"
-              alt="Maatwerk carport met houten gevel, geïntegreerde verlichting en oprit" width="1200" height="800"
+            <img src="dienst-carport-card.jpg"
+              alt="Maatwerk carport met houten gevel, geïntegreerde verlichting en oprit" width="1024" height="682"
               loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <div class="card-icon" aria-hidden="true">◇</div>
             <h3>Carports &amp; overkappingen</h3>
             <p>Bescherming voor auto en terras, strak afgewerkt en passend bij uw woning.</p>
+            <a class="card-link" href="configurator/?type=carport">Ontwerp een carport in 3D</a>
           </div>
         </article>
         <article class="card reveal">
           <div class="card-media">
-            <img src="images/dienst-veranda.png" alt="Houten veranda met glazen schuifpui aan bakstenen woning"
-              width="1200" height="800" loading="lazy" decoding="async">
+            <img src="dienst-veranda-card.jpg" alt="Houten veranda met glazen schuifpui aan bakstenen woning"
+              width="1024" height="682" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <div class="card-icon" aria-hidden="true">◇</div>
-            <h3>Veranda's</h3>
+            <h3>Veranda’s</h3>
             <p>Meer leefruimte buiten, het hele jaar door — licht, comfort en uitstraling.</p>
+            <a class="card-link" href="configurator/?type=veranda">Ontwerp een veranda in 3D</a>
           </div>
         </article>
         <article class="card reveal">
           <div class="card-media">
-            <img src="images/dienst-tuinkamer.png" alt="Tuinkamer met verticale houten gevel en glazen pui op terras"
-              width="1200" height="800" loading="lazy" decoding="async">
+            <img src="dienst-tuinkamer-card.jpg" alt="Tuinkamer met verticale houten gevel en glazen pui op terras"
+              width="1024" height="680" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <div class="card-icon" aria-hidden="true">◇</div>
             <h3>Tuinkamers</h3>
             <p>Werken, ontspannen of ontvangen — een tuinkamer volledig naar uw wensen.</p>
+            <a class="card-link" href="configurator/?type=tuinkamer">Ontwerp een tuinkamer in 3D</a>
           </div>
         </article>
         <article class="card reveal">
           <div class="card-media card-media--pergola">
-            <img src="images/hero.jpg"
-              alt="Modern buitenverblijf met horizontale houten gevel, glazen schuifpui en betegeld terras" width="1200"
-              height="800" loading="lazy" decoding="async">
+            <img src="dienst-overkapping-card.jpg"
+              alt="Houten overkapping met vlonder naast een zwarte berging" width="1024"
+              height="683" loading="lazy" decoding="async">
           </div>
           <div class="card-body">
             <div class="card-icon" aria-hidden="true">◇</div>
-            <h3>Pergola's &amp; vlonders</h3>
+            <h3>Pergola’s &amp; vlonders</h3>
             <p>Structuur en looproutes in de tuin, duurzaam materiaal en nette afwerking.</p>
+            <a class="card-link" href="configurator/?type=pergola">Ontwerp een pergola of vlonder in 3D</a>
           </div>
         </article>
       </div>
@@ -178,7 +230,7 @@
       </div>
       <figure class="werkwijze-visual reveal">
         <div class="werkwijze-visual-frame">
-          <img src="images/over-consultatie.png"
+          <img src="over-consultatie.png"
             alt="Ruud en Lydia bespreken een ontwerp met tekeningen en kleurstalen aan de tekentafel" width="1024"
             height="436" loading="lazy" decoding="async">
         </div>
@@ -224,8 +276,32 @@
         aria-label="Foto’s van gerealiseerde maatwerkprojecten">
       </div>
       <noscript>
-        <p class="section-sub projecten-noscript">Zet JavaScript aan om de projectfoto’s te zien — of neem <a
-            href="#contact">contact</a> op voor voorbeelden.</p>
+        <div class="project-grid projecten-noscript">
+          <figure class="project-item"><img src="projecten/p01.jpg" alt="Zwarte houten berging met Douglas kozijn, raam en deur" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p02.jpg" alt="Open houten overkapping met vlondervloer naast een zwarte berging" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p03.jpg" alt="Douglas overkapping met vlonder, zwarte berging, raam en deur" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p04.jpg" alt="Houten poolhouse met schuifpui aan een zwembad" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p05.jpg" alt="Poolhouse met glazen schuifwand en terras rond het zwembad" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p06.jpg" alt="Houten gevel met verticale latten, deur en overkapping" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p07.jpg" alt="Detail van Douglas balklaag, staander en zinken hemelwaterafvoer" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p08.jpg" alt="Houten aanbouw met zwarte stalen puien tijdens de bouw" width="1335" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p09.jpg" alt="Tuinkamer met Douglas frame, zwarte gevel en stalen puien" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p10.jpg" alt="Vrijstaande houten berging met verticale delen naast een woning" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p11.jpg" alt="Houten tuinkamer met twee hoge ramen en wandlampen" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p12.jpg" alt="Houten tuinkamer met hoge ramen, wandlampen en regenpijp" width="1600" height="1146"></figure>
+          <figure class="project-item"><img src="projecten/p13.jpg" alt="Witte tuinkamer met glazen schuifwand aan de woning" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p14.jpg" alt="Tuinkamer met witte omlijsting, zwarte zijwand en glazen schuifpui" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p15.jpg" alt="Interieur van een tuinkamer met houten vloer en glazen schuifwanden" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p16.jpg" alt="Veranda met glazen schuifpui en rieten stoelen op het terras" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p17.jpg" alt="Houten veranda met glazen deuren tegen een bakstenen woning" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p18.jpg" alt="Veranda met Douglas staanders en glazen schuifpuien aan de woning" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p19.jpg" alt="Carport met houten dakrand, donker plafond en inbouwspots" width="1600" height="1067"></figure>
+          <figure class="project-item"><img src="projecten/p20.jpg" alt="Binnenzijde van een houten overkapping met opgeklampte deur en spots" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p21.jpg" alt="Houten bijgebouw met verticale gevel en wandverlichting" width="1067" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p22.jpg" alt="Tuinkamer met houten gevelbekleding en glazen schuifwanden" width="1600" height="1064"></figure>
+          <figure class="project-item"><img src="projecten/p23.jpg" alt="Tuinkamer aan het zwembad met houten gevel en terras" width="1065" height="1600"></figure>
+          <figure class="project-item"><img src="projecten/p24.jpg" alt="Tuinkamer met houten lattengevel en glazen schuifwand in de tuin" width="1600" height="1064"></figure>
+        </div>
       </noscript>
     </section>
 
@@ -252,8 +328,8 @@
       <div class="over-grid">
         <div class="over-visual reveal">
           <div class="over-frame">
-            <img class="over-photo" src="images/verhaal-sarment.jpg" alt="Ruud en Lydia van Sarment Maatwerk"
-              width="1600" height="2400" loading="lazy" decoding="async">
+            <img class="over-photo" src="verhaal-sarment.jpg" alt="Ruud en Lydia van Sarment Maatwerk"
+              width="935" height="1400" loading="lazy" decoding="async">
           </div>
         </div>
         <div class="over-copy reveal-stagger">
@@ -278,7 +354,7 @@
         <div class="team-grid reveal-stagger">
           <article class="team-card reveal">
             <div class="team-photo">
-              <img src="images/team-lydia.jpg" alt="Lydia Blom, eigenares Sarment Maatwerk" width="800" height="800"
+              <img src="team-lydia.jpg" alt="Lydia Blom, eigenares van Sarment Maatwerk" width="1000" height="667"
                 loading="lazy" decoding="async">
             </div>
             <h3>Lydia Blom</h3>
@@ -286,7 +362,7 @@
           </article>
           <article class="team-card reveal">
             <div class="team-photo">
-              <img src="images/team-ruud.jpg" alt="Ruud Blom, eigenaar Sarment Maatwerk" width="800" height="800"
+              <img src="team-ruud.jpg" alt="Ruud Blom, eigenaar van Sarment Maatwerk" width="668" height="1000"
                 loading="lazy" decoding="async">
             </div>
             <h3>Ruud Blom</h3>
@@ -298,7 +374,7 @@
 
     <section id="reviews" class="section reviews">
       <div class="section-head">
-        <h2 class="section-title reveal">Wat klanten zeggen:</h2>
+        <h2 class="section-title reveal">Wat klanten zeggen</h2>
         <p class="section-sub reveal">Ervaringen van mensen die met ons bouwden — in eigen woorden.</p>
       </div>
       <div class="review-marquee" aria-hidden="true">
@@ -371,23 +447,23 @@
         </p>
         <form class="contact-form" id="contact-form" action="#" method="post">
           <div class="form-row">
-            <label class="form-field">
+            <label class="form-field" for="naam">
               <span class="form-label">Naam <abbr title="verplicht">*</abbr></span>
-              <input type="text" name="naam" required autocomplete="name" placeholder="Uw naam">
+              <input id="naam" type="text" name="naam" required autocomplete="name" placeholder="Uw naam">
             </label>
-            <label class="form-field">
+            <label class="form-field" for="email">
               <span class="form-label">E-mail <abbr title="verplicht">*</abbr></span>
-              <input type="email" name="email" required autocomplete="email" placeholder="uw@email.nl">
+              <input id="email" type="email" name="email" required autocomplete="email" placeholder="uw@email.nl">
             </label>
           </div>
-          <label class="form-field form-field--full">
+          <label class="form-field form-field--full" for="bericht">
             <span class="form-label">Bericht <abbr title="verplicht">*</abbr></span>
-            <textarea name="bericht" rows="5" required
+            <textarea id="bericht" name="bericht" rows="5" required
               placeholder="Bijv. type buitenverblijf, gewenste periode of uw vraag."></textarea>
           </label>
           <button type="submit" class="btn btn-primary form-submit">Verstuur bericht</button>
           <p class="form-hint">Uw e-mailprogramma opent met een vooringevulde mail aan info@sarmentmaatwerk.nl —
-            verstuur die om uw bericht te zenden.</p>
+            verstuur die om uw bericht te verzenden.</p>
         </form>
         <div class="contact-details contact-details--below">
           <a href="tel:+31619493011" class="contact-line">
@@ -410,9 +486,9 @@
   </main>
 
   <footer class="site-footer">
-    <p>© <span id="year"></span> Sarment Maatwerk · maatwerk houtbouw buiten · <a
+    <p>© <span id="year">2026</span> Sarment Maatwerk · maatwerk houtbouw buiten · <a
         href="https://sarmentmaatwerk.nl">sarmentmaatwerk.nl</a></p>
-    <p class="footer-note">Beelden diensten en projecten: eigen werk · team- en verhaalfoto’s: Sarment Maatwerk.</p>
+    <p class="footer-note">Beelden van diensten en projecten: eigen werk · team- en verhaalfoto’s: Sarment Maatwerk.</p>
   </footer>
 
   <div class="mobile-cta" role="navigation" aria-label="Snel contact">
@@ -422,7 +498,7 @@
     </a>
     <a href="mailto:info@sarmentmaatwerk.nl" class="mobile-cta__link mobile-cta__link--ghost">
       <span class="mobile-cta__label">Mail</span>
-      <span class="mobile-cta__sub">info@</span>
+      <span class="mobile-cta__sub">E-mail</span>
     </a>
     <a href="#contact" class="mobile-cta__link mobile-cta__link--primary">
       <span class="mobile-cta__label">Plan een gesprek</span>
